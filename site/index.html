@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenPrograms Modern</title>
+  <meta name="description" content="Programs for OpenComputers Rebooted, installable in-game with OPPM.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>OpenPrograms <span>Modern</span></h1>
+      <p class="tagline">Programs for OpenComputers Rebooted, installable in-game with <code>oppm</code>.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Find packages">
+      <input id="search" type="search" placeholder="Search packages, e.g. print3d" autocomplete="off"
+             aria-label="Search packages">
+      <div id="repos" class="chips" role="group" aria-label="Repositories"></div>
+      <label class="toggle"><input id="show-hidden" type="checkbox"> Show hidden packages</label>
+    </section>
+
+    <p id="status" class="status" role="status">Loading packages…</p>
+    <ul id="packages" class="packages"></ul>
+
+    <section class="help" id="getting-started">
+      <h2>Getting started</h2>
+      <ol>
+        <li>Craft an <strong>OPPM floppy</strong>: a floppy disk and an interweb. You also need an
+          <strong>internet card</strong> in your computer.</li>
+        <li>Put the floppy in a disk drive and run <code>install</code>, choosing OPPM.</li>
+        <li>Browse with <code>oppm list</code>, then <code>oppm install &lt;package&gt;</code>.</li>
+      </ol>
+      <p>Other commands: <code>oppm info &lt;package&gt;</code>, <code>oppm update all</code>,
+        <code>oppm uninstall &lt;package&gt;</code>.</p>
+      <h2>Adding your programs</h2>
+      <p>Put a <code>programs.cfg</code> in your GitHub repository and open a pull request adding it to
+        <a href="https://github.com/OpenProgramsModern/openprogramsmodern.github.io/blob/main/repos.cfg">repos.cfg</a>.
+        The format is described in the
+        <a href="https://github.com/OpenProgramsModern/openprogramsmodern.github.io#readme">README</a>.</p>
+    </section>
+
+    <section class="repo-status" aria-label="Repositories">
+      <h2>Repositories</h2>
+      <table>
+        <thead><tr><th>Repository</th><th>Branch</th><th>Packages</th><th>Status</th></tr></thead>
+        <tbody id="repo-table"></tbody>
+      </table>
+      <p id="generated" class="generated"></p>
+    </section>
+  </main>
+
+  <template id="package-template">
+    <li class="package">
+      <div class="package-head">
+        <h3 class="package-name"></h3>
+        <code class="package-id"></code>
+      </div>
+      <p class="package-description"></p>
+      <p class="package-note"></p>
+      <dl class="package-meta"></dl>
+      <div class="package-actions">
+        <button class="copy" type="button"></button>
+        <a class="source">Source</a>
+        <button class="files-toggle" type="button" aria-expanded="false"></button>
+      </div>
+      <table class="files" hidden>
+        <thead><tr><th>File</th><th>Installed to</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </li>
+  </template>
+</body>
+</html>

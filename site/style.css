@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f4;
+  --panel: #ffffff;
+  --text: #1d2321;
+  --muted: #5c6662;
+  --line: #d9dedb;
+  --accent: #1f7a5c;
+  --accent-soft: #e2f1eb;
+  --code: #eef1ef;
+  --bad: #b3261e;
+  --radius: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121615;
+    --panel: #1a201e;
+    --text: #e4e9e6;
+    --muted: #9aa5a0;
+    --line: #2c3532;
+    --accent: #5cc79f;
+    --accent-soft: #1d3329;
+    --code: #232b28;
+    --bad: #f2867f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--code);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+.top {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0 20px;
+  margin-bottom: 24px;
+}
+
+.top h1 { margin: 0; font-size: 1.8rem; letter-spacing: -0.01em; }
+.top h1 span { color: var(--accent); }
+.tagline { margin: 4px 0 0; color: var(--muted); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+
+#search {
+  flex: 1 1 280px;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+}
+
+#search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chips button, .package-actions button {
+  font: inherit;
+  font-size: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+.toggle { color: var(--muted); font-size: 0.9rem; display: flex; gap: 6px; align-items: center; }
+
+.status { color: var(--muted); margin: 0 0 12px; }
+
+.packages {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px;
+  display: grid;
+  gap: 12px;
+}
+
+.package {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  scroll-margin-top: 16px;
+}
+
+.package:target { border-color: var(--accent); }
+.hidden-package { opacity: 0.7; border-style: dashed; }
+
+.package-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.package-name { margin: 0; font-size: 1.1rem; }
+.package-id { color: var(--muted); }
+.package-description { margin: 6px 0 0; }
+.package-note { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+.package-meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 10px 0 0; font-size: 0.9rem; }
+.package-meta dt { color: var(--muted); }
+.package-meta dd { margin: 0; }
+
+.package-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+
+.package-actions .copy {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.package-actions .source { font-size: 0.9rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.files { margin-top: 10px; }
+.files td { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-all; }
+
+.help, .repo-status {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px 20px 16px;
+  margin-bottom: 24px;
+}
+
+.help h2, .repo-status h2 { font-size: 1.1rem; margin: 16px 0 8px; }
+.help ol { padding-left: 1.3em; }
+
+.good { color: var(--accent); }
+.bad { color: var(--bad); }
+.generated { color: var(--muted); font-size: 0.85rem; }

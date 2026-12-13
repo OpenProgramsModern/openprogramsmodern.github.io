@@ -1,7 +1,6 @@
 # OpenPrograms Modern
 
-The package index and website for [OPPM](https://github.com/OpenProgramsModern/Vexatos-Programs/tree/master/oppm), the OpenPrograms Package Manager, for OpenComputers
-Rebooted: <https://openprogramsmodern.github.io/>.
+The package index and website for [OPPM](https://github.com/OpenProgramsModern/Vexatos-Programs/tree/master/oppm), the OpenPrograms Package Manager, for OpenComputers: Overclocked. The site is at <https://openprogramsmodern.github.io/>.
 
 ## What's here
 
@@ -74,7 +73,7 @@ Paths without `//` are relative to the install path, `/usr` by default, so `"/bi
 
 OPPM itself is the `oppm` package in
 [OpenProgramsModern/Vexatos-Programs](https://github.com/OpenProgramsModern/Vexatos-Programs/tree/master/oppm), which
-the OpenComputers Rebooted OPPM floppy installs with `oppm install oppm`. Compared to the original by Vexatos, it:
+the OpenComputers: Overclocked OPPM floppy installs with `oppm install oppm`. Compared to the original by Vexatos, it:
 
 - reads the repository list and index from this site instead of OpenPrograms',
 - loads the whole package index in one request, and only asks each repository (and the GitHub API, for folders)
